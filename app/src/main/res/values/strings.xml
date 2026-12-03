@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">KlipVibe</string>
+    <string name="tagline">Klip Pendek, Pesan Pribadi &amp; Notifikasi Real-time</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="sign_in_subtitle">Masuk untuk menonton klip vertikal, mengirim pesan pribadi, dan menerima notifikasi secara real-time.</string>
+    <string name="nav_feed">Beranda</string>
+    <string name="nav_messages">Pesan</string>
+    <string name="nav_create">Buat</string>
+    <string name="nav_notifications">Notifikasi</string>
+    <string name="nav_profile">Profil</string>
+    <string name="tab_following">Mengikuti</string>
+    <string name="tab_for_you">Untukmu</string>
+    <string name="notification_channel_name">Notifikasi Real-time KlipVibe</string>
+    <string name="notification_channel_desc">Pemberitahuan langsung untuk suka, komentar, pengikut baru, dan pesan pribadi.</string>
+</resources>

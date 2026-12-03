@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public creator profile without PII for feed attribution, discovery, and starting direct messages.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "username": { "type": "string", "description": "Unique handle without @, 2-30 chars." },
+        "displayName": { "type": "string", "description": "Display name, 1-50 chars." },
+        "bio": { "type": "string", "description": "Short creator bio, 0-160 chars." },
+        "avatarPreset": { "type": "string", "description": "Avatar visual theme preset key." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL." },
+        "discoverable": { "type": "boolean", "description": "Always true so signed-in users can discover creators for DM." },
+        "followersCount": { "type": "integer", "description": "Non-negative follower count." },
+        "followingCount": { "type": "integer", "description": "Non-negative following count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "username", "displayName", "bio", "avatarPreset", "discoverable", "followersCount", "followingCount", "createdAt", "updatedAt"]
+    },
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private user preferences and PII isolated to the owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "email": { "type": "string", "description": "Optional user email." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "pushAlertsEnabled": { "type": "boolean", "description": "Preference for local push notifications." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "pushAlertsEnabled", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Short-video style vertical feed post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Creator UID." },
+        "authorName": { "type": "string", "description": "Creator display name." },
+        "authorHandle": { "type": "string", "description": "Creator @handle." },
+        "authorAvatarPreset": { "type": "string", "description": "Creator avatar style key." },
+        "authorPhotoUrl": { "type": "string", "description": "Optional creator avatar photo URL." },
+        "caption": { "type": "string", "description": "Post caption, 1-300 chars." },
+        "musicTitle": { "type": "string", "description": "Soundtrack label, 1-80 chars." },
+        "hashtags": { "type": "array", "description": "Up to 8 hashtags." },
+        "mediaPreset": { "type": "string", "description": "Visual backdrop preset or custom_photo." },
+        "mediaBase64": { "type": "string", "description": "Optional compressed JPEG base64 string for custom photos." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Post visibility." },
+        "likesCount": { "type": "integer", "description": "Non-negative likes counter." },
+        "commentsCount": { "type": "integer", "description": "Non-negative comments counter." },
+        "sharesCount": { "type": "integer", "description": "Non-negative shares counter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "authorAvatarPreset", "caption", "musicTitle", "hashtags", "mediaPreset", "visibility", "likesCount", "commentsCount", "sharesCount", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a feed post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Parent post document ID." },
+        "authorId": { "type": "string", "description": "Comment author UID." },
+        "authorName": { "type": "string", "description": "Comment author display name." },
+        "authorHandle": { "type": "string", "description": "Comment author handle." },
+        "text": { "type": "string", "description": "Comment body, 1-300 chars." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["postId", "authorId", "authorName", "authorHandle", "text", "createdAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Per-user like record for a post.",
+      "type": "object",
+      "properties": {
+        "likerId": { "type": "string", "description": "UID of the user who liked the post." },
+        "postId": { "type": "string", "description": "Liked post ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["likerId", "postId", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Directed follow relationship between users.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "description": "UID of follower." },
+        "targetId": { "type": "string", "description": "UID of creator being followed." },
+        "followerName": { "type": "string", "description": "Follower display name." },
+        "targetName": { "type": "string", "description": "Target display name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["followerId", "targetId", "followerName", "targetName", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "1-on-1 direct message thread.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array", "description": "Exactly two participant UIDs." },
+        "participant1Id": { "type": "string", "description": "First participant UID." },
+        "participant1Name": { "type": "string", "description": "First participant name." },
+        "participant1Handle": { "type": "string", "description": "First participant handle." },
+        "participant2Id": { "type": "string", "description": "Second participant UID." },
+        "participant2Name": { "type": "string", "description": "Second participant name." },
+        "participant2Handle": { "type": "string", "description": "Second participant handle." },
+        "lastMessage": { "type": "string", "description": "Preview of last message." },
+        "lastSenderId": { "type": "string", "description": "UID of last sender." },
+        "unreadBy": { "type": "array", "description": "Participant UIDs with unread messages." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["participantIds", "participant1Id", "participant1Name", "participant1Handle", "participant2Id", "participant2Name", "participant2Handle", "lastMessage", "lastSenderId", "unreadBy", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Message inside a direct message conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "description": "Parent conversation ID." },
+        "senderId": { "type": "string", "description": "Sender UID." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "participantIds": { "type": "array", "description": "Denormalized participant UIDs." },
+        "text": { "type": "string", "description": "Message text, 1-1000 chars." },
+        "sharedPostId": { "type": "string", "description": "Optional shared post ID." },
+        "sharedPostCaption": { "type": "string", "description": "Optional shared post caption snippet." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["conversationId", "senderId", "senderName", "participantIds", "text", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Real-time notification event delivered to a recipient.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "description": "Target user UID." },
+        "senderId": { "type": "string", "description": "Triggering user UID." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "senderHandle": { "type": "string", "description": "Sender handle." },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "message", "welcome"], "description": "Notification type." },
+        "postId": { "type": "string", "description": "Optional related post ID." },
+        "conversationId": { "type": "string", "description": "Optional related conversation ID." },
+        "previewText": { "type": "string", "description": "Short notification preview text." },
+        "read": { "type": "boolean", "description": "Whether the recipient has read this notification." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["recipientId", "senderId", "senderName", "senderHandle", "type", "previewText", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public creator profiles discoverable by signed-in users."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Private user settings and PII."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Vertical feed clips."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on a feed clip."
+    },
+    "/post_likes/{likeId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Like records per user and post."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/Follow" },
+      "description": "Follow graph edges."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct message threads."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Direct messages within a conversation."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Real-time notifications scoped to recipient."
+    }
+  }
+}
